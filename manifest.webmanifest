@@ -1,0 +1,16 @@
+{
+  "name": "Plantera!",
+  "short_name": "Plantera",
+  "description": "Jord, frö, vatten och sol i rätt ordning — då växer blomman.",
+  "lang": "sv",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eef6e2",
+  "theme_color": "#eef6e2",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
