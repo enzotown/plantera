@@ -197,7 +197,9 @@ function drawBakgrund() {
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
   // sol uppe till vänster (dekoration, blir starkare när solsteget är taget)
-  const sx = W * 0.10, sy = H * 0.145, sr = clamp(Math.min(W, H) * 0.052, 16, 42);
+  const sr = clamp(Math.min(W, H) * 0.052, 16, 42), sy = H * 0.145;
+  // Kottens hörn (80 × 80 uppe till vänster) ska vara tomt: når solen upp i det flyttas den åt höger
+  const sx = sy - sr * 1.7 < 84 ? Math.max(W * 0.10, 84 + sr * 1.7) : W * 0.10;
   const lyser = G.step >= 4 ? 1 : 0.55;
   ctx.globalAlpha = 0.35 + 0.4 * lyser;
   el(sx, sy, sr * 1.7, sr * 1.7, 'rgba(255,236,160,.45)');
