@@ -784,7 +784,7 @@ function onDown(x, y) {
   if (h.kind === 'knapp') {
     SND.tryck();
     if (h.id === 'start') start();
-    else if (h.id === 'igen') { G.screen = 'intro'; G.blommor = []; G.step = 0; G.grow = 0; speak(ROST.intro, true); }
+    else if (h.id === 'igen') { if (window.__rostStopp) window.__rostStopp(); G.screen = 'intro'; G.blommor = []; G.step = 0; G.grow = 0; speak(ROST.intro, true); }
     return;
   }
   if (h.kind === 'blom') {
