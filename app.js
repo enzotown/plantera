@@ -9,6 +9,8 @@
 'use strict';
 
 const cv = document.getElementById('c');
+// Skolappar's snippet (kotten.js from skolappar.org): anonymous counts of rounds for class mode
+const report = (name, value) => window.skolappar?.event(name, value);
 const ctx = cv.getContext('2d');
 
 const COL = {
@@ -667,6 +669,7 @@ function nyOmgang(tyst) {
   G.screen = 'spel';
   G.step = 0; G.grow = 0; G.fardigT = 0; G.misses = 0; G.hint = false;
   G.wrongT = 0; G.vattna = 0; G.klarNu = false; G.till = 0;
+  G.firstRight = 0; G.stepMissed = false; report('round_start');
   if (tyst) speak(ROST.intro, true); else speak(ROST.fraga, true);
 }
 
@@ -684,6 +687,8 @@ function tryStep(id) {
   if (G.screen !== 'spel') return false;
   const rätt = STEG[G.step].id;
   if (id === rätt) {
+    if (!G.stepMissed) G.firstRight++;
+    G.stepMissed = false;
     G.step++;
     G.misses = 0; G.hint = false; G.wrongT = 0;
     speak(STEG[G.step - 1].line, true);
@@ -693,6 +698,7 @@ function tryStep(id) {
     else if (id === 'sol') { SND.sol(); G.solT = 1; G.grow = 0; G.fardigT = 0; G.klarNu = false; }
     return true;
   }
+  if (!G.stepMissed) { G.stepMissed = true; report('hint'); }
   G.misses++;
   G.wrongT = 0.9;
   SND.fel();
@@ -704,6 +710,7 @@ function tryStep(id) {
 function klarBlomma() {
   if (G.klarNu) return;
   G.klarNu = true;
+  report('round_done', Math.round(G.firstRight * 100 / STEG.length));
   const b = G.ord[G.runda];
   G.blommor.push(b);
   G.wiggle = G.t;
@@ -727,6 +734,7 @@ function nästaOmgang() {
   G.runda++;
   G.step = 0; G.grow = 0; G.fardigT = 0; G.misses = 0; G.hint = false;
   G.klarNu = false; G.vattna = 0; G.till = 0;
+  G.firstRight = 0; G.stepMissed = false; report('round_start');
   layout();
   speak(ROST.fraga, true);
 }
